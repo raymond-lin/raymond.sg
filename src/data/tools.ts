@@ -5,7 +5,7 @@
 export interface ToolRow { label: string; items: string[]; mono?: boolean }
 
 export const tools: ToolRow[] = [
-  { label: 'Business systems', items: ['Salesforce CRM', 'Salesforce Service Cloud', 'Salesforce Marketing Cloud', 'Salesforce Experience Cloud', 'Jira Service Management', 'Business Central', 'SAP Marketing Cloud', 'Coupa', 'DocuSign'] },
+  { label: 'Business systems', items: ['Salesforce CRM', 'Salesforce Service Cloud', 'Salesforce Marketing Cloud', 'Jira Service Management', 'Business Central', 'SAP Marketing Cloud', 'Coupa', 'DocuSign'] },
   { label: 'Commerce, CMS & payments', items: ['SAP Commerce Cloud', 'Shopline', 'Magento', 'Adobe Experience Manager', 'Sitecore', 'Drupal', 'WordPress', 'Stripe', 'PayPal', 'WorldPay'] },
   { label: 'AI, automation & BI', items: ['Microsoft 365 Copilot', 'Copilot agents', 'Claude Code', 'LLM integration', 'Power Automate', 'Power Apps', 'Power BI'] },
   { label: 'Languages', items: ['TypeScript', 'JavaScript', 'SQL', 'PHP', 'Python', 'C#', 'Java', 'VB.NET', 'PowerShell'], mono: true },

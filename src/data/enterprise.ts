@@ -21,7 +21,7 @@ export const enterprise: EnterpriseItem[] = [
     points: [
       'Moved a store from SAP Commerce Cloud to Shopline, cutting running costs by more than half',
       'Helped take Salesforce Service and Marketing Cloud live, then configured it and wrote SOQL reports',
-      'CMS sites on AEM, Sitecore, Drupal, WordPress and Experience Cloud',
+      'CMS sites on AEM, Sitecore, Drupal and WordPress',
     ],
   },
   {
@@ -48,7 +48,7 @@ export const enterprise: EnterpriseItem[] = [
     title: 'One way to measure every site',
     lead: 'I defined one tracking standard for every regional site and implemented it.',
     points: [
-      'GA4, Google Tag Manager and Microsoft Clarity',
+      'GA4, Google Tag Manager and Microsoft Clarity, including on Salesforce Experience Cloud',
       'Traffic and conversions measured the same way in every market',
     ],
   },
