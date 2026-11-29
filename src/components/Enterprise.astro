@@ -5,20 +5,21 @@ import { enterprise } from '../data/enterprise';
   <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-10 gap-4">
     <div>
       <p class="eyebrow mb-2">Enterprise work</p>
-      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">Platforms I have delivered</h2>
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">How I deliver enterprise systems</h2>
     </div>
-    <p class="text-xs uppercase tracking-editorial muted">Across Asia-Pacific markets</p>
+    <p class="text-xs uppercase tracking-editorial muted">With vendors and teams across Asia-Pacific</p>
   </div>
-  <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-monolith-line dark:bg-monolith-darkLine border border-monolith-line dark:border-monolith-darkLine rounded-sm overflow-hidden">
+  <ol class="grid grid-cols-1 md:grid-cols-2 gap-px bg-monolith-line dark:bg-monolith-darkLine border border-monolith-line dark:border-monolith-darkLine rounded-sm overflow-hidden">
     {enterprise.map((e, i) => (
-      <li class="bg-monolith-card dark:bg-monolith-darkCard p-7 flex flex-col gap-2.5">
+      <li class="bg-monolith-card dark:bg-monolith-darkCard p-7 lg:p-9 flex flex-col gap-2.5">
         <p class="eyebrow">{String(i + 1).padStart(2, '0')} / {e.category}</p>
         <h3 class="text-lg font-semibold tracking-tight leading-snug">{e.title}</h3>
-        <p class="text-sm muted leading-relaxed">{e.summary}</p>
-        <div class="mt-auto pt-4 border-t border-monolith-line dark:border-monolith-darkLine space-y-2">
-          <p class="text-[13px] leading-snug"><span class="muted">My role: </span>{e.role}</p>
-          <p class="font-mono text-xs muted">{e.tools}</p>
-        </div>
+        <p class="text-[15px] leading-relaxed">{e.lead}</p>
+        <ul class="mt-1 space-y-1.5 text-sm leading-relaxed">
+          {e.points.map((p) => (
+            <li class="relative pl-4 muted before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-monolith-accent">{p}</li>
+          ))}
+        </ul>
       </li>
     ))}
   </ol>

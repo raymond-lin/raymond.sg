@@ -14,12 +14,12 @@ Personal site for Raymond Lin (Singapore). Static Astro site: one home page toda
 ## Where things live
 - Projects: one Markdown file per project in `src/content/projects/` (schema in `src/content.config.ts`). Order with `order`. Screenshots in `src/assets/projects/`.
 - Tools & platforms list: `src/data/tools.ts`
-- Enterprise work (platforms delivered, no employer names or dates): `src/data/enterprise.ts`
+- Enterprise work: `src/data/enterprise.ts`. Four cards by area (business systems, ITSM and DevOps, security, analytics), each one short "I..." sentence plus two or three bullets; no role line, no tools line, each system named once. The file's header comment records what Raymond did and did not do (reviews vendors' designs; plans security scans that others run and fixes findings with each system's vendor); keep the wording within it. No employer names, dates, counts of users or markets, or exact figures.
 - Privacy page: `src/pages/privacy.astro` (update it if analytics, hosting or data retention change)
 - Site name, email, helpers (`floorLabel`, `shortDate`): `src/data/site.ts`
 - Live figures on project cards, refreshed every Monday by `.github/workflows/stats.yml` (opens the issue "Project stats need a look" when something is blocked or changes, closes it after a clean run):
   - MD5 & SHA Checksum Utility: `src/data/cnet.json` (CNET downloads and rank; the Softpedia figure there is updated by hand). `.github/workflows/figures-reminder.yml` opens the issue "Update download figures" on the first of every month as a reminder.
-  - Lyricsdecode: `src/data/lyricsdecode.json` (song pages in its sitemap, shown as "400+ songs explained" with a Last checked date)
+  - Lyrics Decode: `src/data/lyricsdecode.json` (song pages in its sitemap, shown as "400+ songs explained" with a Last checked date)
 - Styles: Tailwind 3 (`tailwind.config.cjs`) plus component classes in `src/styles/global.css` (`.muted`, `.accent-text`, `.eyebrow`, `.work-card`, `.chip`, ...)
 - Hosting: Cloudflare Worker `raymond-sg`, connected to GitHub; every push to `main` deploys, other branches get preview links. Config in `wrangler.jsonc` (see README)
 - Original design reference: `docs/design-reference.html`
