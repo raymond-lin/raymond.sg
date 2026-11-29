@@ -4,7 +4,8 @@
 // Facts to keep straight: Raymond reviews vendors' designs (he does not write them) and evaluates and
 // chooses vendors; he helped with the Salesforce go-live (Service, Marketing and Experience Cloud) and works
 // through fixes with the vendor and team, handling some himself; he plans security scans that vendors and
-// internal teams run, and the responsible vendor fixes the findings with him (he neither runs scans nor fixes alone).
+// internal teams run, and each system's own vendor fixes the findings with him (a different vendor from the one that scans;
+// he neither runs scans nor fixes alone).
 // Each card: `lead` is one short first-person sentence; `points` are two or three short, real examples.
 // Four cards fill the two-column grid; add a fifth only with a sixth, or the grid ends on a lone card.
 export interface EnterpriseItem {
@@ -30,7 +31,7 @@ export const enterprise: EnterpriseItem[] = [
     title: 'From request to release',
     lead: 'I set up how changes are requested, built and released.',
     points: [
-      'Set up Jira Service Management end to end, so users, agents and vendors raise every request in one place',
+      'Set up Jira Service Management end to end, where users raise requests and agents and vendors resolve them',
       'Set up a central GitLab so we own our source code, with CI/CD, approvals and commits linked to Jira',
       'Worked through fixes, enhancements and change requests with vendors and the team, some myself',
     ],
@@ -38,9 +39,9 @@ export const enterprise: EnterpriseItem[] = [
   {
     category: 'Security',
     title: 'Finding and fixing vulnerabilities',
-    lead: 'I plan security scans and work with vendors to fix what they find.',
+    lead: 'I plan security scans, then work with each system\'s vendor to fix the findings.',
     points: [
-      'Application and platform scans, run by vendors and internal teams, of our business applications and websites',
+      'Application and platform scans of our business applications and websites, run by a separate scanning vendor or internal team',
       'PDPA compliance, working with legal and audit teams to close gaps',
     ],
   },
