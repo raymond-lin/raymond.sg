@@ -1,22 +1,25 @@
 ---
-import { enterprise } from '../data/enterprise';
+import { stages } from '../data/enterprise';
 ---
 <section id="enterprise" class="scroll-mt-24 py-14 sm:py-20 lg:py-24 border-b border-monolith-line dark:border-monolith-darkLine">
   <div class="flex flex-col sm:flex-row sm:items-end justify-between pb-10 gap-4">
     <div>
       <p class="eyebrow mb-2">Enterprise work</p>
-      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">Platforms I have delivered</h2>
+      <h2 class="text-3xl sm:text-4xl font-medium tracking-tight">From requirement to running system</h2>
     </div>
     <p class="text-xs uppercase tracking-editorial muted">Across Asia-Pacific markets</p>
   </div>
-  <ol class="grid grid-cols-1 md:grid-cols-2 gap-px bg-monolith-line dark:bg-monolith-darkLine border border-monolith-line dark:border-monolith-darkLine rounded-sm overflow-hidden">
-    {enterprise.map((e, i) => (
-      <li class="bg-monolith-card dark:bg-monolith-darkCard p-7 lg:p-9 flex flex-col gap-2.5">
-        <p class="eyebrow">{String(i + 1).padStart(2, '0')} / {e.category}</p>
-        <h3 class="text-lg font-semibold tracking-tight leading-snug">{e.title}</h3>
-        <ul class="mt-1 space-y-2.5 text-sm leading-relaxed">
-          {e.points.map((p) => (
-            <li class="relative pl-4 muted before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-monolith-accent">{p}</li>
+  <ol class="border-t-2 border-monolith-ink dark:border-[#E8E6DF]">
+    {stages.map((s, i) => (
+      <li class="grid grid-cols-1 lg:grid-cols-12 gap-x-10 gap-y-3 py-7 sm:py-8 border-b border-monolith-line dark:border-monolith-darkLine">
+        <div class="lg:col-span-3 flex items-baseline gap-3">
+          <span class="font-mono text-xs accent-text font-semibold">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="text-lg font-semibold tracking-tight leading-snug">{s.stage}</h3>
+        </div>
+        <p class="lg:col-span-4 text-[15px] leading-relaxed">{s.what}</p>
+        <ul class="lg:col-span-5 space-y-2 text-sm leading-relaxed">
+          {s.examples.map((ex) => (
+            <li class="relative pl-4 muted before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-monolith-accent">{ex}</li>
           ))}
         </ul>
       </li>
