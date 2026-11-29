@@ -2,8 +2,9 @@
 // countries or markets, nothing about managing people. Figures only when broad and true as they stand
 // ("more than half"), never an exact percentage. Leave out older work when newer work shows the same skill.
 // Facts to keep straight: Raymond reviews vendors' designs (he does not write them) and evaluates and
-// chooses vendors; he helped with the Salesforce go-live; security scans are planned with vendors and
-// internal teams, and he analyses and resolves the findings (he does not run the scans himself).
+// chooses vendors; he helped with the Salesforce go-live (Service, Marketing and Experience Cloud) and works
+// through fixes with the vendor and team, handling some himself; he plans security scans that vendors and
+// internal teams run, and the responsible vendor fixes the findings with him (he neither runs scans nor fixes alone).
 // Each card: `lead` is one short first-person sentence; `points` are two or three short, real examples.
 // Four cards fill the two-column grid; add a fifth only with a sixth, or the grid ends on a lone card.
 export interface EnterpriseItem {
@@ -20,27 +21,26 @@ export const enterprise: EnterpriseItem[] = [
     lead: 'I evaluate platforms and vendors, review their designs, and see the work through to go-live.',
     points: [
       'Moved a store from SAP Commerce Cloud to Shopline, cutting running costs by more than half',
-      'Helped take Salesforce Service and Marketing Cloud live, then configured it and wrote SOQL reports',
+      'Helped take Salesforce Service Cloud, Marketing Cloud and Experience Cloud live, then worked through bug fixes, enhancements and change requests with the vendor and team, handling some myself',
       'CMS sites on AEM, Sitecore, Drupal and WordPress',
     ],
   },
   {
     category: 'ITSM · DevOps',
     title: 'From request to release',
-    lead: 'I set up how changes are requested, tested and released.',
+    lead: 'I set up how changes are requested, built and released.',
     points: [
-      'Jira Service Management end to end: workflows, automation, and agents and users trained',
-      'GitLab CI/CD with approval gates and security scans, each change linked to its request',
-      'User acceptance testing with the business before release',
+      'Set up Jira Service Management end to end, so users, agents and vendors raise issues, change and service requests in one place',
+      'A central GitLab so we own the Salesforce and Business Central source code, with CI/CD pipelines, review and approval flows, and every commit linked to its Jira ticket',
     ],
   },
   {
-    category: 'Security · Infrastructure',
+    category: 'Security',
     title: 'Finding and fixing vulnerabilities',
-    lead: 'I plan security scans with vendors and internal teams, then analyse and resolve what they find.',
+    lead: 'I plan the security scans that vendors and internal teams run, then work with the responsible vendor to fix what they find.',
     points: [
-      'Application and platform scans of Salesforce and our websites',
-      'WAF, SSL, DNS and PDPA, with legal and audit teams on compliance gaps',
+      'Application and platform scans of the business applications and websites my team looks after',
+      'PDPA compliance, working with legal and audit teams to close gaps',
     ],
   },
   {
@@ -48,8 +48,8 @@ export const enterprise: EnterpriseItem[] = [
     title: 'One way to measure every site',
     lead: 'I defined one tracking standard for every regional site and implemented it.',
     points: [
-      'GA4, Google Tag Manager and Microsoft Clarity, including on Salesforce Experience Cloud',
-      'Traffic and conversions measured the same way in every market',
+      'Built with GA4, Google Tag Manager, Microsoft Clarity and Google Search Console',
+      'Results can be compared across markets',
     ],
   },
 ];
