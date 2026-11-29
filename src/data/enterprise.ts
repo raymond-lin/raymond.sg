@@ -22,7 +22,7 @@ export const enterprise: EnterpriseItem[] = [
     points: [
       'Moved a store from SAP Commerce Cloud to Shopline, cutting running costs by more than half',
       'Helped take Salesforce Service, Marketing and Experience Cloud live',
-      'CMS sites on AEM, Sitecore, Drupal and WordPress',
+      'Maintained sites on AEM, Sitecore, Drupal and WordPress',
     ],
   },
   {
@@ -30,17 +30,17 @@ export const enterprise: EnterpriseItem[] = [
     title: 'From request to release',
     lead: 'I set up how changes are requested, built and released.',
     points: [
-      'Set up Jira Service Management end to end, so users, agents and vendors raise issues, change and service requests in one place',
-      'A central GitLab so we own the source code of systems such as Salesforce and Business Central, with CI/CD, review and approval flows, and commits linked to Jira tickets',
-      'Bug fixes, enhancements and change requests across our systems, worked through with vendors and the team, some handled myself',
+      'Set up Jira Service Management end to end, so users, agents and vendors raise every request in one place',
+      'Set up a central GitLab so we own our source code, with CI/CD, approvals and commits linked to Jira',
+      'Worked through fixes, enhancements and change requests with vendors and the team, some myself',
     ],
   },
   {
     category: 'Security',
     title: 'Finding and fixing vulnerabilities',
-    lead: 'I plan the security scans that vendors and internal teams run, then work with the responsible vendor to fix what they find.',
+    lead: 'I plan security scans and work with vendors to fix what they find.',
     points: [
-      'Application and platform scans of the business applications and websites my team looks after',
+      'Application and platform scans, run by vendors and internal teams, of our business applications and websites',
       'PDPA compliance, working with legal and audit teams to close gaps',
     ],
   },
