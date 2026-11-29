@@ -21,7 +21,7 @@ export const enterprise: EnterpriseItem[] = [
     lead: 'I evaluate platforms and vendors, review their designs, and see the work through to go-live.',
     points: [
       'Moved a store from SAP Commerce Cloud to Shopline, cutting running costs by more than half',
-      'Helped take Salesforce Service Cloud, Marketing Cloud and Experience Cloud live, then worked through bug fixes, enhancements and change requests with the vendor and team, handling some myself',
+      'Helped take Salesforce Service, Marketing and Experience Cloud live',
       'CMS sites on AEM, Sitecore, Drupal and WordPress',
     ],
   },
@@ -31,7 +31,8 @@ export const enterprise: EnterpriseItem[] = [
     lead: 'I set up how changes are requested, built and released.',
     points: [
       'Set up Jira Service Management end to end, so users, agents and vendors raise issues, change and service requests in one place',
-      'A central GitLab so we own the Salesforce and Business Central source code, with CI/CD pipelines, review and approval flows, and every commit linked to its Jira ticket',
+      'A central GitLab so we own the source code of systems such as Salesforce and Business Central, with CI/CD, review and approval flows, and commits linked to Jira tickets',
+      'Bug fixes, enhancements and change requests across our systems, worked through with vendors and the team, some handled myself',
     ],
   },
   {
