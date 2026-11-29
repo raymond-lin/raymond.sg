@@ -32,8 +32,8 @@ export const enterprise: EnterpriseItem[] = [
     lead: 'I set up how changes are requested, built and released.',
     points: [
       'Set up Jira Service Management end to end, where users raise requests and agents and vendors resolve them',
-      'Set up a central GitLab so we own our source code, with CI/CD, approvals and commits linked to Jira',
-      'Worked through fixes, enhancements and change requests with vendors and the team, some myself',
+      'Rolled out a central GitLab so we own our source code, with CI/CD, approvals and commits linked to Jira',
+      'Worked through fixes, enhancements and change requests with vendors and the team, handling some myself',
     ],
   },
   {
@@ -48,7 +48,7 @@ export const enterprise: EnterpriseItem[] = [
   {
     category: 'Analytics',
     title: 'One way to measure every site',
-    lead: 'I defined one tracking standard for every regional site and implemented it.',
+    lead: 'I set one tracking standard for every regional site and implement it.',
     points: [
       'Built with GA4, Google Tag Manager, Microsoft Clarity and Google Search Console',
       'Results can be compared across markets',
