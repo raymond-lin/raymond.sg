@@ -51,8 +51,7 @@ More screenshots per project, for the case study pages (the home page cards keep
 - [ ] Email & Text Hash Generator: the Text panel and a sample input and output (both already on the WordPress download page).
 
 ## Next
-- [x] "Update project stats" ran weekly from 30 Nov: CNET blocked GitHub every time (412/406), so its step is off and CNET is updated by hand from the monthly "Update download figures" issue (Claude reads the download count through Bright Data; the rank page usually blocks it).
-- [ ] Lyrics Decode sitemap returns 403 to GitHub's servers (Vercel bot protection). In Vercel: Lyrics Decode project, Firewall, add a custom rule "Request path equals /sitemap.xml, then Bypass". The issue "Project stats need a look" closes itself after the next clean Monday run.
+- [x] Weekly "Update project stats" job removed: from 30 Nov every run was blocked (CNET 412/406; Lyrics Decode 403 from Cloudflare Bot Fight Mode, which the free plan cannot skip for one path). All figures now come from the monthly "Update download figures" issue: Claude runs `npm run songs` and reads CNET through Bright Data; Raymond gives the Softpedia figure.
 - [ ] 9toFIRE case study page at `/projects/9tofire/` (Problem, My role, Stack, One hard technical decision, Result, Screenshots, Links), then link it from the card
 - [ ] raym0nd.com redirect: keep the Pro purchase pages working before redirecting anything
 
