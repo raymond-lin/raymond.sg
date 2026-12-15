@@ -4,8 +4,10 @@ name: Remind to update download figures
 # hand. On the first day of every month (09:23 Singapore time) this opens
 # the issue "Update download figures" with the current numbers and links, mentioning the owner so
 # GitHub emails. If last month's issue is still open, it adds a comment instead.
-# To update: change cnetTotalDownloads / softpediaDownloads in src/data/cnet.json (or send the
-# numbers to Claude), then close the issue.
+# This is the only check of CNET (the weekly stats job no longer tries it).
+# To update: ask Claude in a session to update the CNET figures (it reads the download count
+# through Bright Data; the rank page usually blocks it too), or change cnetTotalDownloads /
+# softpediaDownloads in src/data/cnet.json by hand. Then close the issue.
 
 on:
   schedule:
@@ -40,7 +42,7 @@ jobs:
             echo
             echo "CNET figures last checked: $(jq -r '.lastChecked' $f)"
             echo
-            echo "**To update:** edit \`src/data/cnet.json\`, or send the new numbers to Claude. Then close this issue."
+            echo "**To update:** ask Claude in a session to update the CNET figures (it can read the download count through Bright Data), or edit \`src/data/cnet.json\` by hand. Add the Softpedia figure yourself. Then close this issue."
             echo "Downloads only ever go up; the site shows them as a rounded-down total (for example 800,000+)."
           } > "$RUNNER_TEMP/reminder.md"
           num=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
