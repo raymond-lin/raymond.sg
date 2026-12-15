@@ -9,7 +9,7 @@ Personal site for Raymond Lin (Singapore). Static Astro site: one home page toda
 - `npm test`: Playwright smoke tests (desktop and phone); builds must pass these
 - `npm run cnet`: refresh `src/data/cnet.json` from CNET Download
 - `npm run og`: regenerate the share image `public/og.png` from `src/data/site.ts`
-- `npm run songs`: refresh `src/data/lyricsdecode.json` (song count) from Lyricsdecode's sitemap
+- `npm run songs`: refresh `src/data/lyricsdecode.json` (song count) from Lyrics Decode's sitemap (works from a Claude session; GitHub's servers are blocked)
 
 ## Where things live
 - Projects: one Markdown file per project in `src/content/projects/` (schema in `src/content.config.ts`). Order with `order`. Screenshots in `src/assets/projects/`.
@@ -17,9 +17,9 @@ Personal site for Raymond Lin (Singapore). Static Astro site: one home page toda
 - Enterprise work: `src/data/enterprise.ts`. Four cards by area (business systems, ITSM and DevOps, security, analytics), each one short "I..." sentence plus two or three bullets; no role line, no tools line, each system named once. The file's header comment records what Raymond did and did not do (reviews vendors' designs; plans security scans that others run and fixes findings with each system's vendor); keep the wording within it. No employer names, dates, counts of users or markets, or exact figures.
 - Privacy page: `src/pages/privacy.astro` (update it if analytics, hosting or data retention change)
 - Site name, email, helpers (`floorLabel`, `shortDate`): `src/data/site.ts`
-- Live figures on project cards, refreshed every Monday by `.github/workflows/stats.yml` (opens the issue "Project stats need a look" when something is blocked or changes, closes it after a clean run):
-  - MD5 & SHA Checksum Utility: `src/data/cnet.json` (CNET downloads and rank; the Softpedia figure there is updated by hand). `.github/workflows/figures-reminder.yml` opens the issue "Update download figures" on the first of every month as a reminder.
-  - Lyrics Decode: `src/data/lyricsdecode.json` (song pages in its sitemap, shown as "400+ songs explained" with a Last checked date)
+- Figures on project cards, all updated by hand once a month: `.github/workflows/figures-reminder.yml` opens the issue "Update download figures" on the first of every month. There is no weekly job: CNET, Softpedia and Lyrics Decode (Cloudflare Bot Fight Mode, free plan, cannot be skipped) all block GitHub's servers.
+  - MD5 & SHA Checksum Utility: `src/data/cnet.json` (CNET downloads and rank, Softpedia downloads), updated by hand each month. Read the CNET product page through the Bright Data MCP (`web_fetch`, "Total Downloads"); the category page for the rank usually returns a JavaScript challenge, so keep `categoryRank` and `lastChecked` unless the rank was actually read. Softpedia blocks bots; Raymond supplies that figure.
+  - Lyrics Decode: `src/data/lyricsdecode.json` (song pages in its sitemap, shown as "400+ songs explained" with a Last checked date). Run `npm run songs` from the session.
 - Styles: Tailwind 3 (`tailwind.config.cjs`) plus component classes in `src/styles/global.css` (`.muted`, `.accent-text`, `.eyebrow`, `.work-card`, `.chip`, ...)
 - Hosting: Cloudflare Worker `raymond-sg`, connected to GitHub; every push to `main` deploys, other branches get preview links. Config in `wrangler.jsonc` (see README)
 - Original design reference: `docs/design-reference.html`

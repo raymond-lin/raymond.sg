@@ -1,13 +1,13 @@
 // Refreshes src/data/lyricsdecode.json: the number of song pages in Lyricsdecode's sitemap
-// (https://lyricsdecode.com/songs/<slug>). Run weekly by .github/workflows/stats.yml, or
-// locally with `npm run songs`. The card shows it as a rounded-down floor ("400+ songs explained")
+// (https://lyricsdecode.com/songs/<slug>). Run with `npm run songs` when the monthly
+// "Update download figures" issue arrives (GitHub's servers are blocked by Cloudflare; a Claude
+// session or your own computer gets through). The card shows it as a rounded-down floor ("400+ songs explained")
 // with "Last checked <date>".
 //
 // Rules:
 // - A successful count updates the number and lastChecked, even when the number is the same.
 // - If the sitemap can't be fetched, has no song pages, or the count drops by more than 10%
-//   (likely a broken sitemap, not deleted songs), nothing is written and a warning is logged;
-//   the workflow then opens the issue "Project stats need a look".
+//   (likely a broken sitemap, not deleted songs), nothing is written and a warning is logged.
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 
 const FILE = new URL('../src/data/lyricsdecode.json', import.meta.url);

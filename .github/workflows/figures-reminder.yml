@@ -1,11 +1,13 @@
-name: Remind to update download figures
+name: Remind to update project figures
 
-# CNET and Softpedia block automated visitors, so their download figures may need updating by
-# hand. On the first day of every month (09:23 Singapore time) this opens
-# the issue "Update download figures" with the current numbers and links, mentioning the owner so
-# GitHub emails. If last month's issue is still open, it adds a comment instead.
-# To update: change cnetTotalDownloads / softpediaDownloads in src/data/cnet.json (or send the
-# numbers to Claude), then close the issue.
+# The figures on the project cards are updated by hand once a month: CNET, Softpedia and
+# Lyrics Decode (behind Cloudflare Bot Fight Mode) all block GitHub's servers, so there is no
+# weekly job. On the first day of every month (09:23 Singapore time) this opens the issue
+# "Update download figures" with the current numbers and links, mentioning the owner so GitHub
+# emails. If last month's issue is still open, it adds a comment instead.
+# To update: ask Claude in a session to update the project figures. It runs `npm run songs`
+# (works from a Claude session) and reads the CNET download count through Bright Data (the CNET
+# rank page usually blocks it). Raymond supplies the Softpedia figure. Then close the issue.
 
 on:
   schedule:
@@ -30,17 +32,18 @@ jobs:
         run: |
           f=src/data/cnet.json
           {
-            echo "@raymond-lin Time to check the download figures on raymond.sg. CNET and Softpedia block automated checks, so these may need updating by hand."
+            echo "@raymond-lin Time to check the project figures on raymond.sg. CNET, Softpedia and Lyrics Decode block automated checks from GitHub, so these are updated by hand."
             echo
             echo "| Source | Figure on the site | Where to check |"
             echo "|---|---|---|"
             echo "| CNET total downloads | $(jq -r '.cnetTotalDownloads' $f) | $(jq -r '.productUrl' $f) (\"Total Downloads\") |"
             echo "| CNET rank in $(jq -r '.categoryName' $f) | $(jq -r '.categoryRank // "not in top list"' $f) | $(jq -r '.categoryUrl' $f) |"
             echo "| Softpedia downloads | $(jq -r '.softpediaDownloads' $f) | $(jq -r '.softpediaUrl' $f) (the mobile page shows the total; the desktop page may not) |"
+            echo "| Lyrics Decode songs | $(jq -r '.songs' src/data/lyricsdecode.json) | $(jq -r '.sitemapUrl' src/data/lyricsdecode.json) (song pages; last checked $(jq -r '.lastChecked' src/data/lyricsdecode.json)) |"
             echo
             echo "CNET figures last checked: $(jq -r '.lastChecked' $f)"
             echo
-            echo "**To update:** edit \`src/data/cnet.json\`, or send the new numbers to Claude. Then close this issue."
+            echo "**To update:** ask Claude in a session to update the project figures (it counts the Lyrics Decode songs and reads the CNET download count through Bright Data), and give it the Softpedia figure. Or edit \`src/data/cnet.json\` and \`src/data/lyricsdecode.json\` by hand. Then close this issue."
             echo "Downloads only ever go up; the site shows them as a rounded-down total (for example 800,000+)."
           } > "$RUNNER_TEMP/reminder.md"
           num=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')

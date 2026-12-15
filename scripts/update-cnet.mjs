@@ -1,15 +1,14 @@
 // Refreshes src/data/cnet.json from CNET Download: total downloads (product page) and
-// rank within the File Management category (category page). Run weekly by
-// .github/workflows/stats.yml, or locally with `npm run cnet`.
+// rank within the File Management category (category page). Run locally with `npm run cnet`.
+// CNET blocks servers (GitHub, cloud sessions), so in practice the figures are read through the
+// Bright Data MCP when the monthly "Update download figures" issue arrives; see CLAUDE.md.
 //
 // Rules:
 // - Downloads only ever go up; a lower or unparseable number is ignored.
 // - If the product is not found in the category list, categoryRank becomes null,
 //   which hides the "Top 3" badge on the site.
 // - If CNET blocks the request or the page layout changes, nothing is written and
-//   the workflow logs a warning, so the site keeps its last known values. The workflow
-//   then opens (or comments on) the issue "Project stats need a look", and closes it after
-//   the next clean run.
+//   a warning is logged, so the site keeps its last known values.
 // - The Softpedia figure is entered by hand: Softpedia blocks automated visitors.
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
 
